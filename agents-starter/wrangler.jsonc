@@ -1,0 +1,41 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "agents-starter",
+	"main": "src/server.ts",
+	"compatibility_date": "2025-08-03",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"ai": {
+		"binding": "AI",
+		"remote": true
+	},
+
+	// ⬇️ ADD THIS BLOCK
+	"vars": {
+		"OPENAI_API_KEY": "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"
+	},
+
+	"assets": {
+		"directory": "public"
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "Chat",
+				"class_name": "Chat"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"Chat"
+			]
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
